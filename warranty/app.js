@@ -131,7 +131,7 @@ function issueBody(r){const m=r.meas;const dx=diagnose(m);
   if(r.hqNote)L.push('### 總公司回覆','',r.hqNote,'');
   if(r.formPhoto)L.push('### 服務單影本','',`<img src="${ghBlobURL(r.formPhoto.path)}" width="560">`,'');
   if(r.photos.length){L.push('### 現場照片','');r.photos.forEach((p,i)=>L.push(`**${pad(i+1)}｜${p.cat}**　${p.caption||''}`,'',`<img src="${ghBlobURL(p.path)}" width="420">`,''))}
-  L.push('---',`<sub>此為保固維修回報 App 的資料備份，請到 App 查看與處理：https://evan20020928.github.io/medole-showroom/warranty/</sub>`,'',`<!-- WARRANTY-DATA\n${json}\n-->`);
+  L.push('---',`<sub>此為保固維修回報 App 的資料備份，請到 App 查看與處理：https://medole-tc.github.io/warranty/</sub>`,'',`<!-- WARRANTY-DATA\n${json}\n-->`);
   return L.join('\n')}
 function fromIssue(is){const mm=(is.body||'').match(DATA_RE);if(!mm)return null;
   let d;try{d=JSON.parse(mm[1])}catch(e){return null}
